@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media app</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/a8db79a404.js" crossorigin="anonymous"></script> 
+</head>
+<body class="light-theme">
+
+    <header id="appHeader">
+        <h1>Social Media</h1>
+        <div id="headerControls">
+            <button id="themeToggleButton" class="action-btn" title="Toggle theme">
+                <i class="fas fa-moon"></i> 
+            </button>
+            <div id="userHeaderInfo" class="hidden">
+                <span id="welcomeUserText"></span>
+                <button id="logoutButton" class="btn secondary-btn">Sign Out</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="authScreen" class="active">
+        <div class="auth-card">
+            <h2>Join the Community</h2>
+
+            <form id="signupForm" class="auth-form">
+                <h3>Create Account</h3>
+                <input type="text" id="signupName" placeholder="Your Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button type="submit" class="btn primary-btn">Sign Up</button>
+                <p>Already a member? <a href="#" id="showLoginLink">Log in here</a></p>
+            </form>
+
+            <form id="loginForm" class="auth-form hidden">
+                <h3>Welcome Back</h3>
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="btn primary-btn">Login</button>
+                <p>Need an account? <a href="#" id="showSignupLink">Register now</a></p>
+            </form>
+        </div>
+    </section>
+
+    <main id="appFeed" class="hidden">
+        
+        <section id="feedControls">
+            <input type="text" id="searchBar" placeholder="Search posts by content or author..." class="input-field">
+            
+            <div id="sortOptions">
+                <span>Sort by:</span>
+                <button class="sort-btn active-sort" data-sort-key="latest">Newest</button>
+                <button class="sort-btn" data-sort-key="oldest">Oldest</button>
+                <button class="sort-btn" data-sort-key="topLiked">Most Liked</button>
+            </div>
+        </section>
+
+        <section id="postCreator">
+            <h2>What's on your mind?</h2>
+            <form id="newPostForm">
+                <textarea id="postContent" placeholder="Share a thought, a project, or just say hello!"></textarea>
+                <input type="url" id="postImageUrl" placeholder="Link an image (URL)">
+                <button type="submit" class="btn primary-btn">Post It <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </section>
+
+        <section id="postList">
+            </section>
+
+    </main>
+
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Update Your Post</h3>
+            <form id="editPostForm">
+                <input type="hidden" id="editPostId">
+                <label for="editPostContent">Post Content:</label>
+                <textarea id="editPostContent" required></textarea>
+                <input type="url" id="editPostImageUrl" placeholder="Image URL (optional)">
+                <div class="modal-buttons">
+                    <button type="button" id="closeModalBtn" class="btn secondary-btn">Cancel</button>
+                    <button type="submit" class="btn primary-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
